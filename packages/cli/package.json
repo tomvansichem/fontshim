@@ -1,6 +1,6 @@
 {
   "name": "fontshim",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Generates fallback CSS that keeps text from shifting when your webfont loads.",
   "keywords": [
     "css",

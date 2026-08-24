@@ -2,7 +2,7 @@
 
 Generate font-fallback CSS for the fonts your project already has, including the ones you ship as a variable font.
 
-> **Status:** the engine is done and tested: Capsize parity, per-weight variable-font instancing, path resolution, 94 automated tests. `npx fontshim` isn't live yet (not published to npm), but the CLI itself works today from a clone. See [Status](#status).
+> **Status:** the engine is done and tested: Capsize parity, per-weight variable-font instancing, path resolution, 94 automated tests. Published to npm as `fontshim`. See [Status](#status).
 
 ## The problem
 
@@ -21,11 +21,7 @@ Capsize doesn't do two things, though.
 Point it at your stylesheets. It reads your `@font-face` rules, resolves the `url()`s to the actual font files on disk, extracts metrics, and writes a fallback stylesheet you can import.
 
 ```bash
-git clone https://github.com/tomvansichem/fontshim.git
-cd fontshim
-npm install
-npm run build --workspace=packages/cli
-node packages/cli/dist/index.js --css-dir src/styles --output-file fontshim.css
+npx fontshim --css-dir src/styles --output-file fontshim.css
 ```
 
 Run it with no flags for an interactive walkthrough: it asks where your CSS is, what kind of typeface it is, and where to write the result. `--css-dir` and `--output-file` together skip the questions.
@@ -40,7 +36,7 @@ Run it with no flags for an interactive walkthrough: it asks where your CSS is, 
 | `-i, --interactive` | optional | Ask the questions even when flags are given |
 | `-v, --version` / `-h, --help` | | Print the version / show usage and exit |
 
-Paths are relative to the directory you run the command in. Full usage: `node packages/cli/dist/index.js --help`.
+Paths are relative to the directory you run the command in. Full usage: `npx fontshim --help`.
 
 For variable fonts it emits **one fallback `@font-face` per weight your CSS actually uses**, each measured from that instance, not the default one. For [Inter](https://rsms.me/inter/), that's `size-adjust: 105.26%` at weight 300 against Arial and `110.19%` at weight 700, where every other tool built on Capsize hands both the same 107.12%. Measured against real out-of-sample text, that keeps ordinary mixed-case content (body copy, UI strings, headlines) within a median 0.75% of the real font's width. Fully uppercase text is the one case that doesn't hold: it deviates by a median 6.23%, because `size-adjust` is calibrated against mixed-case prose. The CLI now warns when it spots one of your selectors rendering a measured font in `text-transform: uppercase`.
 
@@ -63,7 +59,7 @@ Google Fonts and other CDN links aren't fetched directly. FontShim reads local `
 | Uppercase-text warning | ✅ flags selectors where `size-adjust` is known to under-correct |
 | CLI error messages, `--help`, generated proof page | ✅ |
 | Test suite | ✅ 94 cases: Capsize parity, path resolution, variable-font instancing, generated CSS shape |
-| `npx fontshim` | ❌ not published to npm yet, build and run from a clone in the meantime |
+| `npx fontshim` | ✅ published to npm |
 
 ## Prior art
 
