@@ -1,0 +1,11 @@
+{
+  "name": "fontshim",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "npm run build --workspace=packages/cli",
+    "cli": "npm run start --workspace=packages/cli --",
+    "test": "npm run test --workspace=packages/shared"
+  }
+}

@@ -1,0 +1,27 @@
+/* A variable file: one @font-face covering the whole weight axis. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/inter-variable.woff2') format('woff2');
+}
+
+/* The ordinary rules are what say which weights the project actually renders. */
+body {
+  font-family: 'Inter Variable', sans-serif;
+  font-weight: 400;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+}
+
+.subtle {
+  font-weight: 300;
+}
+
+.numeric {
+  font-weight: bold;
+}
